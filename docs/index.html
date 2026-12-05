@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BarishPay · rain pays riders in 2 seconds</title>
+<style>
+:root{--ink:#14181f;--mute:#5b6472;--line:#e3e6ea;--bg:#f7f8f6;--rain:#1f5fbf;--ok:#1d7a46}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.lede{color:var(--mute);font-size:18px;margin:0 0 28px;max-width:640px}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 32px}
+.big div{min-width:150px}.big b{display:block;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}.big span{color:var(--mute);font-size:14px}
+ol.loop{list-style:none;padding:0;margin:0 0 36px;border:1px solid var(--line);border-radius:10px;background:#fff}
+ol.loop li{display:grid;grid-template-columns:92px 1fr auto;gap:14px;padding:16px 18px;border-top:1px solid var(--line);align-items:center}
+ol.loop li:first-child{border-top:0}
+.t{font-variant-numeric:tabular-nums;font-weight:600}.chain{font-size:13px;color:var(--mute)}
+a{color:var(--rain)}code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+h2{font-size:20px;margin:36px 0 12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line)}th{background:#fafbfa;font-weight:600;border-top:0}
+td.n{font-variant-numeric:tabular-nums}.pay{color:var(--ok);font-weight:600}
+.live{font-size:13px;color:var(--mute);margin-top:8px}.note{color:var(--mute);font-size:14px}
+</style></head><body><main>
+<h1>Rain hit 16.4 mm/hr in Andheri East. Two seconds later, the riders on shift there were paid.</h1>
+<p class="lede">BarishPay is rain cover for Mumbai delivery riders. A Reactive contract watches a rain gauge on one chain and pays riders on another, with no claim and no keeper bot. Below is the recorded run, replaying real hourly rainfall from Mumbai's flood morning of 18 Aug 2025.</p>
+<div class="big"><div><b>2 s</b><span>rain reading to payout, by block timestamps</span></div><div><b>2 of 3</b><span>riders paid: both in Andheri E, not the one in Dadar</span></div><div><b>0</b><span>claims, servers or bots involved</span></div></div>
+<ol class="loop" id="loop"></ol>
+<h2>Every reading the Reactive contract saw</h2>
+<table><thead><tr><th>Zone, hour (18 Aug 2025)</th><th>mm/hr</th><th>Decision on Lasna</th></tr></thead><tbody id="reads"></tbody></table>
+<h2>Riders</h2>
+<table><thead><tr><th>Rider</th><th>Zone</th><th>Paid in this run</th><th>Balance now</th></tr></thead><tbody id="riders"></tbody></table>
+<p class="live" id="live">Checking the chains from your browser…</p>
+<h2>Contracts</h2>
+<table><tbody id="contracts"></tbody></table>
+<p class="note">Testnet only. The rain feed is one trusted reporter replaying Open-Meteo history; 0.002 ETH stands in for ₹600 of cover; rider wallets are demo wallets. Source: <a href="https://github.com/safwaankira/barishpay">github.com/safwaankira/barishpay</a></p>
+</main>
+<script type="module">
+const D={"oracle": "0x2af7a920898CCBB6B845F7585950e6E9e336Beb2", "oracleDeployTx": "0xb8e3be93ddbbdd30a74d43a4a3d7d37a718c8bfe02e9a81288d4213ea84ce7ff", "rainTopic0": "0x997b84229a29d3097a089f2a38ab040e7d988f4ec636fa36aed0c10295c9401c", "reactive": "0x2af7a920898CCBB6B845F7585950e6E9e336Beb2", "reactiveDeployTx": "0x64e4a45be8c13f7fe85d4bc5640bd06ca68f039accaf4359d3fa1f0f930186f4", "pool": "0xdE4781e7887A563a77d604522563f939067556BB", "poolDeployTx": "0x9fdef934756ac9d332a742f625290c38503d8fd8a5f675125313f0864e076cc8", "setPoolTx": "0x0b91af003fa6e922761f0763eb658fec5bedeb7b3e1e0caa291d5ad7cdf7f41a", "riders": [{"name": "Raju", "zone": "MUM-ANDHERI-E", "address": "0x441271338642f2678Abbcd668635789A0E9eF491", "shiftTx": "0x373457f9ec2823823845907d09711273ec9da542ede19dfbd7a99bd1fe4d1c7e"}, {"name": "Imran", "zone": "MUM-ANDHERI-E", "address": "0xa9f86B095f902290d518ef998BA591902348c375", "shiftTx": "0xa1fdbff7fda0ca82427b61335371415df166024d4d6625c06953c0579f464b21"}, {"name": "Sunil", "zone": "MUM-DADAR", "address": "0x8F80502633a90b506918E45F04DaaBdfa4De6BF3", "shiftTx": "0x3593a1bdcb6c0ee7a574d4ab470d7b48c9fa3bf4ff656698d5cf464b6dacd4d8"}], "replay": [{"zone": "MUM-ANDHERI-E", "hour": "08:00", "mm": 8.6, "tx": "0xc80a60f8a0d2864cd525649fd5f833d6bcb5b7c6a9d6b1d867275d3f294ab439", "block": 12277162, "ts": 1796490840}, {"zone": "MUM-ANDHERI-E", "hour": "09:00", "mm": 11.2, "tx": "0x5dcf12c6a5930de1faf4b946c421b1b4bcbff88f47787c00363da770b85a38fe", "block": 12277163, "ts": 1796490864}, {"zone": "MUM-DADAR", "hour": "10:00", "mm": 11, "tx": "0xec6365538630833427c547000d8da7452abd8d9c8dd1b8264a36038eedd63f5a", "block": 12277164, "ts": 1796490876}, {"zone": "MUM-ANDHERI-E", "hour": "10:00", "mm": 16.4, "tx": "0x3bf6b118ba38ef4d8c68b79a56f0905bd99e787ae8975da5af430f3b76c84cfd", "block": 12277165, "ts": 1796490888}, {"zone": "MUM-ANDHERI-E", "hour": "10:00", "mm": 16.4, "tx": "0x2d3e81af263f90c17e9cc1c14d249295c69a4e0fb8e1d248ec2e1068046ddf56", "block": 12277167, "ts": 1796490912}], "lasna": [{"tx": "0x21cfcb76bb6444f7327b5352b063bc473d81459fe4b2b378234f5bad2805875c", "ts": 1796490840, "mmX10": 86, "triggered": false}, {"tx": "0x42b2f367e1186cb7b2d13f250cd5cbd18680897f4a75ddebf8a807c6567f393d", "ts": 1796490864, "mmX10": 112, "triggered": false}, {"tx": "0x55093ae6905eefdcb4eb01c69f28f6ed7b51874165a80ef3dda97c1b5ce86db6", "ts": 1796490876, "mmX10": 110, "triggered": false}, {"tx": "0xa9727341c4294928c7fc28447ba1d0ddb12eaa572869e3a7e8de1a5a636f2467", "ts": 1796490889, "mmX10": 164, "triggered": true}, {"tx": "0xfc449b458d54c8804ea64e35a8e3dc8f9fc78e28a8c99e97a3481ff8122cdea4", "ts": 1796490912, "mmX10": 164, "triggered": false}], "base": [{"ev": "RiderPaid", "tx": "0x12c46f27028a832363f951344faf3ea4ecc891dfaedf44a3c4bd5c0277f18729", "block": 67845110, "ts": 1796490890, "args": ["0x441271338642f2678Abbcd668635789A0E9eF491", "0xe91451afcde2c4ae630dd5ff4bcd8d851bc4a719d8a5a82a9622e077510da7fa", "2000000000000000", "164"]}, {"ev": "RiderPaid", "tx": "0x12c46f27028a832363f951344faf3ea4ecc891dfaedf44a3c4bd5c0277f18729", "block": 67845110, "ts": 1796490890, "args": ["0xa9f86B095f902290d518ef998BA591902348c375", "0xe91451afcde2c4ae630dd5ff4bcd8d851bc4a719d8a5a82a9622e077510da7fa", "2000000000000000", "164"]}, {"ev": "StormPayout", "tx": "0x12c46f27028a832363f951344faf3ea4ecc891dfaedf44a3c4bd5c0277f18729", "block": 67845110, "ts": 1796490890, "args": ["0xe91451afcde2c4ae630dd5ff4bcd8d851bc4a719d8a5a82a9622e077510da7fa", "164", "1796490881", "2", "4000000000000000", "27122324720101809259635712720604495509906076693479414370637086015621316496637"]}]};
+const X={s:'https://sepolia.etherscan.io',l:'https://lasna.reactscan.net',b:'https://sepolia.basescan.org'};
+const sh=h=>h.slice(0,8)+'…'+h.slice(-4);
+const trig=D.replay.find(r=>r.mm>=15),rx=D.lasna.find(x=>x.triggered),pay=D.base.find(x=>x.ev==='StormPayout');
+const t0=trig.ts;
+const rows=[[0,'Rain reading posted','Ethereum Sepolia · RainOracle',`${trig.zone}, ${trig.mm} mm/hr`,X.s,trig.tx],[rx.ts-t0,'Reactive contract decides to pay','Reactive Lasna · BarishReactive','over 15.0 mm/hr, first time this zone-hour',X.l,rx.tx],[pay.ts-t0,'Riders paid','Base Sepolia · RiderPool','Raju and Imran, 0.002 ETH each',X.b,pay.tx]];
+document.getElementById('loop').innerHTML=rows.map(([d,a,c,w,e,h])=>`<li><span class="t">t + ${d} s</span><span><b>${a}</b><br><span class="chain">${c} · ${w}</span></span><a href="${e}/tx/${h}"><code>${sh(h)}</code></a></li>`).join('');
+document.getElementById('reads').innerHTML=D.replay.map((r,i)=>{const l=D.lasna[i];const dup=!l.triggered&&r.mm>=15;return `<tr><td>${r.zone==='MUM-DADAR'?'Dadar':'Andheri E'} ${r.hour}${dup?' (duplicate report)':''}</td><td class="n">${r.mm.toFixed(1)}</td><td>${l.triggered?'<span class="pay">pay</span>':dup?'ignored, already paid':'below trigger'} · <a href="${X.l}/tx/${l.tx}"><code>${sh(l.tx)}</code></a></td></tr>`}).join('');
+const paid=new Set(D.base.filter(e=>e.ev==='RiderPaid').map(e=>e.args[0].toLowerCase()));
+document.getElementById('riders').innerHTML=D.riders.map(r=>`<tr><td>${r.name}</td><td>${r.zone==='MUM-DADAR'?'Dadar':'Andheri E'}</td><td>${paid.has(r.address.toLowerCase())?'<span class="pay">0.002 ETH</span>':'no, no storm in Dadar'}</td><td class="n" data-a="${r.address}">…</td></tr>`).join('');
+document.getElementById('contracts').innerHTML=[['RainOracle','Ethereum Sepolia',X.s,D.oracle],['BarishReactive','Reactive Lasna',X.l,D.reactive],['RiderPool','Base Sepolia',X.b,D.pool]].map(([n,c,e,a])=>`<tr><td>${n}</td><td>${c}</td><td><a href="${e}/address/${a}"><code>${a}</code></a></td></tr>`).join('');
+const rpc=async(u,m,p)=>(await (await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params:p})})).json()).result;
+const B='https://sepolia.base.org';
+try{
+ for(const td of document.querySelectorAll('td[data-a]')){const w=await rpc(B,'eth_getBalance',[td.dataset.a,'latest']);td.textContent=(Number(BigInt(w))/1e18).toFixed(4)+' ETH'}
+ const r=await rpc(B,'eth_getTransactionReceipt',[pay.tx]);
+ document.getElementById('live').textContent=r&&r.status==='0x1'?'Live check: payout tx confirmed on Base Sepolia, balances read just now.':'Live check could not confirm the payout tx.';
+}catch(e){document.getElementById('live').textContent='Live check unavailable (RPC blocked); links above still work.'}
+</script></body></html>

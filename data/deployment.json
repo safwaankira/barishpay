@@ -1,0 +1,144 @@
+{
+  "oracle": "0x2af7a920898CCBB6B845F7585950e6E9e336Beb2",
+  "oracleDeployTx": "0xb8e3be93ddbbdd30a74d43a4a3d7d37a718c8bfe02e9a81288d4213ea84ce7ff",
+  "rainTopic0": "0x997b84229a29d3097a089f2a38ab040e7d988f4ec636fa36aed0c10295c9401c",
+  "reactive": "0x2af7a920898CCBB6B845F7585950e6E9e336Beb2",
+  "reactiveDeployTx": "0x64e4a45be8c13f7fe85d4bc5640bd06ca68f039accaf4359d3fa1f0f930186f4",
+  "pool": "0xdE4781e7887A563a77d604522563f939067556BB",
+  "poolDeployTx": "0x9fdef934756ac9d332a742f625290c38503d8fd8a5f675125313f0864e076cc8",
+  "setPoolTx": "0x0b91af003fa6e922761f0763eb658fec5bedeb7b3e1e0caa291d5ad7cdf7f41a",
+  "riders": [
+    {
+      "name": "Raju",
+      "zone": "MUM-ANDHERI-E",
+      "address": "0x441271338642f2678Abbcd668635789A0E9eF491",
+      "shiftTx": "0x373457f9ec2823823845907d09711273ec9da542ede19dfbd7a99bd1fe4d1c7e"
+    },
+    {
+      "name": "Imran",
+      "zone": "MUM-ANDHERI-E",
+      "address": "0xa9f86B095f902290d518ef998BA591902348c375",
+      "shiftTx": "0xa1fdbff7fda0ca82427b61335371415df166024d4d6625c06953c0579f464b21"
+    },
+    {
+      "name": "Sunil",
+      "zone": "MUM-DADAR",
+      "address": "0x8F80502633a90b506918E45F04DaaBdfa4De6BF3",
+      "shiftTx": "0x3593a1bdcb6c0ee7a574d4ab470d7b48c9fa3bf4ff656698d5cf464b6dacd4d8"
+    }
+  ],
+  "replay": [
+    {
+      "zone": "MUM-ANDHERI-E",
+      "hour": "08:00",
+      "mm": 8.6,
+      "tx": "0xc80a60f8a0d2864cd525649fd5f833d6bcb5b7c6a9d6b1d867275d3f294ab439",
+      "block": 12277162,
+      "ts": 1796490840
+    },
+    {
+      "zone": "MUM-ANDHERI-E",
+      "hour": "09:00",
+      "mm": 11.2,
+      "tx": "0x5dcf12c6a5930de1faf4b946c421b1b4bcbff88f47787c00363da770b85a38fe",
+      "block": 12277163,
+      "ts": 1796490864
+    },
+    {
+      "zone": "MUM-DADAR",
+      "hour": "10:00",
+      "mm": 11,
+      "tx": "0xec6365538630833427c547000d8da7452abd8d9c8dd1b8264a36038eedd63f5a",
+      "block": 12277164,
+      "ts": 1796490876
+    },
+    {
+      "zone": "MUM-ANDHERI-E",
+      "hour": "10:00",
+      "mm": 16.4,
+      "tx": "0x3bf6b118ba38ef4d8c68b79a56f0905bd99e787ae8975da5af430f3b76c84cfd",
+      "block": 12277165,
+      "ts": 1796490888
+    },
+    {
+      "zone": "MUM-ANDHERI-E",
+      "hour": "10:00",
+      "mm": 16.4,
+      "tx": "0x2d3e81af263f90c17e9cc1c14d249295c69a4e0fb8e1d248ec2e1068046ddf56",
+      "block": 12277167,
+      "ts": 1796490912
+    }
+  ],
+  "lasna": [
+    {
+      "tx": "0x21cfcb76bb6444f7327b5352b063bc473d81459fe4b2b378234f5bad2805875c",
+      "ts": 1796490840,
+      "mmX10": 86,
+      "triggered": false
+    },
+    {
+      "tx": "0x42b2f367e1186cb7b2d13f250cd5cbd18680897f4a75ddebf8a807c6567f393d",
+      "ts": 1796490864,
+      "mmX10": 112,
+      "triggered": false
+    },
+    {
+      "tx": "0x55093ae6905eefdcb4eb01c69f28f6ed7b51874165a80ef3dda97c1b5ce86db6",
+      "ts": 1796490876,
+      "mmX10": 110,
+      "triggered": false
+    },
+    {
+      "tx": "0xa9727341c4294928c7fc28447ba1d0ddb12eaa572869e3a7e8de1a5a636f2467",
+      "ts": 1796490889,
+      "mmX10": 164,
+      "triggered": true
+    },
+    {
+      "tx": "0xfc449b458d54c8804ea64e35a8e3dc8f9fc78e28a8c99e97a3481ff8122cdea4",
+      "ts": 1796490912,
+      "mmX10": 164,
+      "triggered": false
+    }
+  ],
+  "base": [
+    {
+      "ev": "RiderPaid",
+      "tx": "0x12c46f27028a832363f951344faf3ea4ecc891dfaedf44a3c4bd5c0277f18729",
+      "block": 67845110,
+      "ts": 1796490890,
+      "args": [
+        "0x441271338642f2678Abbcd668635789A0E9eF491",
+        "0xe91451afcde2c4ae630dd5ff4bcd8d851bc4a719d8a5a82a9622e077510da7fa",
+        "2000000000000000",
+        "164"
+      ]
+    },
+    {
+      "ev": "RiderPaid",
+      "tx": "0x12c46f27028a832363f951344faf3ea4ecc891dfaedf44a3c4bd5c0277f18729",
+      "block": 67845110,
+      "ts": 1796490890,
+      "args": [
+        "0xa9f86B095f902290d518ef998BA591902348c375",
+        "0xe91451afcde2c4ae630dd5ff4bcd8d851bc4a719d8a5a82a9622e077510da7fa",
+        "2000000000000000",
+        "164"
+      ]
+    },
+    {
+      "ev": "StormPayout",
+      "tx": "0x12c46f27028a832363f951344faf3ea4ecc891dfaedf44a3c4bd5c0277f18729",
+      "block": 67845110,
+      "ts": 1796490890,
+      "args": [
+        "0xe91451afcde2c4ae630dd5ff4bcd8d851bc4a719d8a5a82a9622e077510da7fa",
+        "164",
+        "1796490881",
+        "2",
+        "4000000000000000",
+        "27122324720101809259635712720604495509906076693479414370637086015621316496637"
+      ]
+    }
+  ]
+}
