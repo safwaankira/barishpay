@@ -18,6 +18,9 @@ contract BarishReactive is AbstractReactive {
     uint256 public immutable destChainId;
     address public immutable owner;
 
+    uint256 public constant MAX_FUTURE_SKEW = 5 minutes;  // reject readings dated in the future
+    uint256 public constant MAX_READING_AGE = 3 hours;    // reject readings that are too old
+
     uint256 public triggerX10;      // e.g. 150 = 15.0 mm/hr
     address public pool;            // RiderPool on Base Sepolia, set once
     mapping(bytes32 => uint256) public lastTriggeredHour; // zone => (hour + 1)
@@ -62,7 +65,8 @@ contract BarishReactive is AbstractReactive {
         uint256 hourKey = observedAt / 3600 + 1;
 
         readings++;
-        bool fire = pool != address(0) && mm >= triggerX10 && lastTriggeredHour[zone] < hourKey;
+        bool fresh = observedAt <= block.timestamp + MAX_FUTURE_SKEW && observedAt + MAX_READING_AGE >= block.timestamp;
+        bool fire = fresh && pool != address(0) && mm >= triggerX10 && lastTriggeredHour[zone] < hourKey;
         emit Reading(zone, mm, observedAt, fire);
         if (!fire) return;
 

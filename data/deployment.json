@@ -1,30 +1,31 @@
 {
-  "oracle": "0x2af7a920898CCBB6B845F7585950e6E9e336Beb2",
-  "oracleDeployTx": "0xb8e3be93ddbbdd30a74d43a4a3d7d37a718c8bfe02e9a81288d4213ea84ce7ff",
+  "version": 2,
+  "oracle": "0x94A2102937fD42b60A6f3e5ECA07B480C0Ac82D0",
+  "oracleDeployTx": "0x7b9c22be1ffa1f1db401b4ff0efc9e8ae329c56b835b377e89f78d915c799638",
   "rainTopic0": "0x997b84229a29d3097a089f2a38ab040e7d988f4ec636fa36aed0c10295c9401c",
-  "reactive": "0x2af7a920898CCBB6B845F7585950e6E9e336Beb2",
-  "reactiveDeployTx": "0x64e4a45be8c13f7fe85d4bc5640bd06ca68f039accaf4359d3fa1f0f930186f4",
-  "pool": "0xdE4781e7887A563a77d604522563f939067556BB",
-  "poolDeployTx": "0x9fdef934756ac9d332a742f625290c38503d8fd8a5f675125313f0864e076cc8",
-  "setPoolTx": "0x0b91af003fa6e922761f0763eb658fec5bedeb7b3e1e0caa291d5ad7cdf7f41a",
+  "reactive": "0x15A07cB0958d0Ca660596Ac19EdfEA4e81450807",
+  "reactiveDeployTx": "0xc446def32abed1c16d8bc5c528f83d66057fc348a321e1394223f4b68b314773",
+  "pool": "0xf92AecA8F4d6bC8607Ac30404E8218f5E84a4eEe",
+  "poolDeployTx": "0xd3d9ef29f6e700141788577f82a8a7db09662ab387d060c857d245589a78072e",
+  "setPoolTx": "0xae55c44c8f15b9e8539f1e8703ed3902c68cceda164ec29b5c06a868151b3bd9",
   "riders": [
     {
       "name": "Raju",
       "zone": "MUM-ANDHERI-E",
       "address": "0x441271338642f2678Abbcd668635789A0E9eF491",
-      "shiftTx": "0x373457f9ec2823823845907d09711273ec9da542ede19dfbd7a99bd1fe4d1c7e"
+      "shiftTx": "0xd4b166cb47b2ab04c6428e6a88d72b04153c919c62ec0a4e7367f89c97309d81"
     },
     {
       "name": "Imran",
       "zone": "MUM-ANDHERI-E",
       "address": "0xa9f86B095f902290d518ef998BA591902348c375",
-      "shiftTx": "0xa1fdbff7fda0ca82427b61335371415df166024d4d6625c06953c0579f464b21"
+      "shiftTx": "0xfa87bf586f75db3473edbbfcb93a9419bf9bde86297cd19da2c3324dcb2b09e1"
     },
     {
       "name": "Sunil",
       "zone": "MUM-DADAR",
       "address": "0x8F80502633a90b506918E45F04DaaBdfa4De6BF3",
-      "shiftTx": "0x3593a1bdcb6c0ee7a574d4ab470d7b48c9fa3bf4ff656698d5cf464b6dacd4d8"
+      "shiftTx": "0x25dbf9079879881cd2a632c94a3b7a0d2a20d44d46ef8080bc90f2961235b5de"
     }
   ],
   "replay": [
@@ -32,81 +33,113 @@
       "zone": "MUM-ANDHERI-E",
       "hour": "08:00",
       "mm": 8.6,
-      "tx": "0xc80a60f8a0d2864cd525649fd5f833d6bcb5b7c6a9d6b1d867275d3f294ab439",
-      "block": 12277162,
-      "ts": 1796490840
+      "observedAt": 1796493582,
+      "futureTest": false,
+      "tx": "0x33c14b0bafe789ab20a991e075dd1d42743d58a7cd2641f37daed6ecf8837934",
+      "block": 12277367,
+      "ts": 1796493588
     },
     {
       "zone": "MUM-ANDHERI-E",
       "hour": "09:00",
       "mm": 11.2,
-      "tx": "0x5dcf12c6a5930de1faf4b946c421b1b4bcbff88f47787c00363da770b85a38fe",
-      "block": 12277163,
-      "ts": 1796490864
+      "observedAt": 1796493590,
+      "futureTest": false,
+      "tx": "0x562810eb479cb6dbfa800537d43c3a81152615e969fb1d550c7408acc00a5452",
+      "block": 12277368,
+      "ts": 1796493600
     },
     {
       "zone": "MUM-DADAR",
       "hour": "10:00",
       "mm": 11,
-      "tx": "0xec6365538630833427c547000d8da7452abd8d9c8dd1b8264a36038eedd63f5a",
-      "block": 12277164,
-      "ts": 1796490876
+      "observedAt": 1796493604,
+      "futureTest": false,
+      "tx": "0xe6132c76e705b3bf4ea04cb05339d69c8cc88e8678aac052a834fa3818d13b83",
+      "block": 12277369,
+      "ts": 1796493612
     },
     {
       "zone": "MUM-ANDHERI-E",
       "hour": "10:00",
       "mm": 16.4,
-      "tx": "0x3bf6b118ba38ef4d8c68b79a56f0905bd99e787ae8975da5af430f3b76c84cfd",
-      "block": 12277165,
-      "ts": 1796490888
+      "observedAt": 1796493618,
+      "futureTest": false,
+      "tx": "0x748a203e95d1a5453bd7bd8110e5306ae68a69526176331187eff195f540909b",
+      "block": 12277370,
+      "ts": 1796493624
     },
     {
       "zone": "MUM-ANDHERI-E",
       "hour": "10:00",
       "mm": 16.4,
-      "tx": "0x2d3e81af263f90c17e9cc1c14d249295c69a4e0fb8e1d248ec2e1068046ddf56",
-      "block": 12277167,
-      "ts": 1796490912
+      "observedAt": 1796493631,
+      "futureTest": false,
+      "tx": "0x6fa55a008a26f6bc92e9eddd1719c1b6815b4ee364d6903d943a1192d3c3d189",
+      "block": 12277371,
+      "ts": 1796493636
+    },
+    {
+      "zone": "MUM-KURLA",
+      "hour": "test",
+      "mm": 20,
+      "observedAt": 1796497239,
+      "futureTest": true,
+      "tx": "0xa2832cebdd6873f2eeebb3e981dc4c13c77d79b8de8fd0126a011171a3eb5b0b",
+      "block": 12277372,
+      "ts": 1796493648
     }
   ],
   "lasna": [
     {
-      "tx": "0x21cfcb76bb6444f7327b5352b063bc473d81459fe4b2b378234f5bad2805875c",
-      "ts": 1796490840,
+      "tx": "0x6dca262084186cebe54813a6e294e7a33e2889fbb7d018b91d14fc4e9120dde4",
+      "ts": 1796493588,
       "mmX10": 86,
+      "observedAt": 1796493582,
       "triggered": false
     },
     {
-      "tx": "0x42b2f367e1186cb7b2d13f250cd5cbd18680897f4a75ddebf8a807c6567f393d",
-      "ts": 1796490864,
+      "tx": "0xebf41633b77878e74fd4e10f98437636e70a1cbd2cbc648f59c22db421158484",
+      "ts": 1796493600,
       "mmX10": 112,
+      "observedAt": 1796493590,
       "triggered": false
     },
     {
-      "tx": "0x55093ae6905eefdcb4eb01c69f28f6ed7b51874165a80ef3dda97c1b5ce86db6",
-      "ts": 1796490876,
+      "tx": "0x8952e1fad2ad9f428e8bbf08367410f8a93f4e33df62613e22e0b15023040b6e",
+      "ts": 1796493611,
       "mmX10": 110,
+      "observedAt": 1796493604,
       "triggered": false
     },
     {
-      "tx": "0xa9727341c4294928c7fc28447ba1d0ddb12eaa572869e3a7e8de1a5a636f2467",
-      "ts": 1796490889,
+      "tx": "0x11454191626fe650f51e588bbbe5bfdd7eef986ffe51cbde62d3e7dfb964d272",
+      "ts": 1796493625,
       "mmX10": 164,
+      "observedAt": 1796493618,
       "triggered": true
     },
     {
-      "tx": "0xfc449b458d54c8804ea64e35a8e3dc8f9fc78e28a8c99e97a3481ff8122cdea4",
-      "ts": 1796490912,
+      "tx": "0x5b1b089d72bee6187909fd397d68f0b08833f27dc9802aa9b089f8e79cd529c9",
+      "ts": 1796493636,
       "mmX10": 164,
+      "observedAt": 1796493631,
+      "triggered": false
+    },
+    {
+      "tx": "0x60beca6789f73088ee5734afc123ef5ff2a4d6f07bf9614bda172818f865e93c",
+      "ts": 1796493648,
+      "mmX10": 200,
+      "observedAt": 1796497239,
       "triggered": false
     }
   ],
   "base": [
     {
       "ev": "RiderPaid",
-      "tx": "0x12c46f27028a832363f951344faf3ea4ecc891dfaedf44a3c4bd5c0277f18729",
-      "block": 67845110,
-      "ts": 1796490890,
+      "tx": "0xb92d39b71fd09745313d273410c212b2b0917fc2691ab1d9ceb99f7d106557cf",
+      "block": 67858791,
+      "ts": 1796493627,
       "args": [
         "0x441271338642f2678Abbcd668635789A0E9eF491",
         "0xe91451afcde2c4ae630dd5ff4bcd8d851bc4a719d8a5a82a9622e077510da7fa",
@@ -116,9 +149,9 @@
     },
     {
       "ev": "RiderPaid",
-      "tx": "0x12c46f27028a832363f951344faf3ea4ecc891dfaedf44a3c4bd5c0277f18729",
-      "block": 67845110,
-      "ts": 1796490890,
+      "tx": "0xb92d39b71fd09745313d273410c212b2b0917fc2691ab1d9ceb99f7d106557cf",
+      "block": 67858791,
+      "ts": 1796493627,
       "args": [
         "0xa9f86B095f902290d518ef998BA591902348c375",
         "0xe91451afcde2c4ae630dd5ff4bcd8d851bc4a719d8a5a82a9622e077510da7fa",
@@ -128,17 +161,18 @@
     },
     {
       "ev": "StormPayout",
-      "tx": "0x12c46f27028a832363f951344faf3ea4ecc891dfaedf44a3c4bd5c0277f18729",
-      "block": 67845110,
-      "ts": 1796490890,
+      "tx": "0xb92d39b71fd09745313d273410c212b2b0917fc2691ab1d9ceb99f7d106557cf",
+      "block": 67858791,
+      "ts": 1796493627,
       "args": [
         "0xe91451afcde2c4ae630dd5ff4bcd8d851bc4a719d8a5a82a9622e077510da7fa",
         "164",
-        "1796490881",
+        "1796493618",
         "2",
         "4000000000000000",
-        "27122324720101809259635712720604495509906076693479414370637086015621316496637"
+        "52712337873775883401268678728808750892966439625481256652265266787895929245851"
       ]
     }
-  ]
+  ],
+  "withdrawTx": "0x83c800cd22b23bc1cd479129dea43687897cdc13e8542d48a6e5e6d9ecd914b3"
 }
