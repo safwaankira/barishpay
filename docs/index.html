@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BarishPay · rain pays riders in 2 seconds</title>
+<title>BarishPay · rain pays riders in 3 seconds</title>
 <style>
 :root{--ink:#14181f;--mute:#5b6472;--line:#e3e6ea;--bg:#f7f8f6;--rain:#1f5fbf;--ok:#1d7a46}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
@@ -29,7 +29,7 @@ td.n{font-variant-numeric:tabular-nums}.pay{color:var(--ok);font-weight:600}
 <table><thead><tr><th>Zone, hour (18 Aug 2025)</th><th>mm/hr</th><th>Decision on Lasna</th></tr></thead><tbody id="reads"></tbody></table>
 <h2>Riders</h2>
 <table><thead><tr><th>Rider</th><th>Zone</th><th>Paid in this run</th><th>Balance now</th></tr></thead><tbody id="riders"></tbody></table>
-<p class="live" id="live">Checking the chains from your browser…</p>
+<p class="live" id="live">Checking the Base payout from your browser…</p>
 <h2>Contracts</h2>
 <table><tbody id="contracts"></tbody></table>
 <p class="note">Testnet only. Also on-chain: the sponsor withdrew 0.001 ETH of unspent money, and a rider trying the same is refused. The rain feed is one trusted reporter replaying Open-Meteo history; 0.002 ETH stands in for ₹600 of cover; rider wallets are demo wallets. Source: <a href="https://github.com/safwaankira/barishpay">github.com/safwaankira/barishpay</a></p>
@@ -51,6 +51,6 @@ const B='https://sepolia.base.org';
 try{
  for(const td of document.querySelectorAll('td[data-a]')){const w=await rpc(B,'eth_getBalance',[td.dataset.a,'latest']);td.textContent=(Number(BigInt(w))/1e18).toFixed(4)+' ETH'}
  const r=await rpc(B,'eth_getTransactionReceipt',[pay.tx]);
- document.getElementById('live').textContent=r&&r.status==='0x1'?'Live check: payout tx confirmed on Base Sepolia, balances read just now.':'Live check could not confirm the payout tx.';
+ document.getElementById('live').textContent=r&&r.status==='0x1'?'Live check: payout tx confirmed on Base Sepolia and balances read just now. The Sepolia and Lasna steps link to their explorers.':'Live check could not confirm the payout tx.';
 }catch(e){document.getElementById('live').textContent='Live check unavailable (RPC blocked); links above still work.'}
 </script></body></html>

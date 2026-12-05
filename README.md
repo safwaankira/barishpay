@@ -14,7 +14,7 @@ We replayed that morning through BarishPay on testnet. **3 seconds** after the E
 
 Check it yourself, no key needed: `npm i && node scripts/verify.js` (or `node scripts/verify.js v1` for the first run).
 
-Live evidence page: https://safwaankira.github.io/barishpay/ (reads the chains from your browser)
+Live evidence page: https://safwaankira.github.io/barishpay/ (checks the Base payout live; every step links to its explorer)
 Demo video: [docs/barishpay-demo.mp4](docs/barishpay-demo.mp4)
 
 Track: **Set It and Forget It**. A rider starts a shift once. After that, nothing they do decides whether they get paid; the rain does.
@@ -62,7 +62,7 @@ Six readings ([data/deployment.json](data/deployment.json)). The first five repl
 | Andheri E, 10:00, repeated | 16.4 | ignored, this zone-hour is already paid |
 | Kurla, dated 1 hour ahead | 20.0 | ignored, future-dated reading |
 
-Also on-chain: the sponsor's [withdraw of 0.001 ETH](https://sepolia.basescan.org/tx/0x83c800cd22b23bc1cd479129dea43687897cdc13e8542d48a6e5e6d9ecd914b3); a rider calling `withdraw` reverts with `NotSponsor`.
+Also on-chain: the sponsor's [withdraw of 0.001 ETH](https://sepolia.basescan.org/tx/0x83c800cd22b23bc1cd479129dea43687897cdc13e8542d48a6e5e6d9ecd914b3). A rider calling `withdraw` reverts with `NotSponsor`: checked with a simulated call against the deployed pool ([scripts/collect.js](scripts/collect.js)) and in `npm test`.
 
 How the replay is timed: each reading is stamped with the time it was posted, because the contracts reject readings older than 3 hours. The original 2025 hour is kept in the event's `source` string ([scripts/replay.js](scripts/replay.js)).
 
@@ -103,6 +103,9 @@ Lasna gas: send Base Sepolia ETH to the Reactive faucet `0x2afaFD298b23b62760711
 - Pays at most 25 riders per storm hour. Each payment gets 10,000 gas, so a rider wallet that is a smart contract needing more is skipped, not paid.
 - Each storm hour is decided once. If the pool runs out of money partway through a payout, the riders not yet paid for that hour are not retried later.
 - `withdraw()` lets the sponsor go below the callback fee reserve; if they do, the next payout callback fails until the pool is topped up.
+- Anyone can start a shift, and shifts don't expire. A shift started after a rain reading still gets paid, and wallets left on shift hold payout slots. A real deployment needs a shift-start cutoff, shift expiry and rider verification.
+- A payment that fails (for example to a smart-contract wallet that needs more than 10,000 gas) is skipped without its own event or a later claim.
+- Block timestamps on different chains can be about 1 second apart, so the loop time is accurate to about a second.
 - Rider names belong to demo wallets, not real people.
 
 ## Built on
