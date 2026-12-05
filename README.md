@@ -74,12 +74,17 @@ How the replay is timed: each reading is stamped with the time it was posted, be
 | BarishReactive | Reactive Lasna (5318007) | [0x15A07cB0958d0Ca660596Ac19EdfEA4e81450807](https://lasna.reactscan.net/address/0x15A07cB0958d0Ca660596Ac19EdfEA4e81450807) |
 | RiderPool | Base Sepolia (84532) | [0xf92AecA8F4d6bC8607Ac30404E8218f5E84a4eEe](https://sepolia.basescan.org/address/0xf92AecA8F4d6bC8607Ac30404E8218f5E84a4eEe) |
 
-The v1 contracts and their run (2 s loop) are recorded in [data/deployment-v1.json](data/deployment-v1.json). v2 added the future-date bound on Lasna, the re-entry guard, and the sponsor withdraw, after a pre-submission review.
+The v1 contracts and their run (2 s loop) are recorded in [data/deployment-v1.json](data/deployment-v1.json). v2 added the stale and future-date checks on both chains, the re-entry guard, and the sponsor withdraw, after a pre-submission review.
+
+## Tests
+
+`npm test` runs 13 local tests on an in-process Hardhat chain ([test/run.js](test/run.js)). A mock of the Reactive system contract ([test/mocks/MockSystem.sol](test/mocks/MockSystem.sol)) sits at `0x8888…8888` and also plays the callback proxy, so `react()` → callback → `payout()` runs end to end. Covered: only the system can call `react()`, only the reporter can post, the 15.0 mm/hr trigger, stale and future-dated readings, one trigger per zone-hour, correct riders paid, replayed callbacks pay nobody, proxy and reactive-sender checks on `payout()`, sponsor-only withdraw, and `endShift()`.
 
 ## Run it
 
 ```bash
 npm i
+npm test                         # local tests, no network
 node scripts/compile.js          # solc 0.8.30, writes out/
 # put a funded testnet key in .deployer and demo rider wallets in .riders (both gitignored)
 node scripts/deploy.js           # oracle -> reactive -> pool -> setPool, riders start shifts
@@ -96,6 +101,8 @@ Lasna gas: send Base Sepolia ETH to the Reactive faucet `0x2afaFD298b23b62760711
 - The loop time is measured from the Sepolia block that carries the reading, using each chain's block timestamps. Sepolia blocks come every ~12 s, so time from the rain itself is longer.
 - Payouts are testnet ETH; 0.002 ETH stands in for ₹600 of cover. There is no premium model yet.
 - Pays at most 25 riders per storm hour. Each payment gets 10,000 gas, so a rider wallet that is a smart contract needing more is skipped, not paid.
+- Each storm hour is decided once. If the pool runs out of money partway through a payout, the riders not yet paid for that hour are not retried later.
+- `withdraw()` lets the sponsor go below the callback fee reserve; if they do, the next payout callback fails until the pool is topped up.
 - Rider names belong to demo wallets, not real people.
 
 ## Built on

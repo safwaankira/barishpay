@@ -4,7 +4,8 @@
   "description": "Rain cover that pays riders via Reactive Network",
   "scripts": {
     "compile": "node scripts/compile.js",
-    "verify": "node scripts/verify.js"
+    "verify": "node scripts/verify.js",
+    "test": "node test/run.js"
   },
   "keywords": [],
   "author": "",
@@ -12,5 +13,8 @@
   "dependencies": {
     "ethers": "^6",
     "solc": "0.8.30"
+  },
+  "devDependencies": {
+    "hardhat": "^2.30.0"
   }
 }
